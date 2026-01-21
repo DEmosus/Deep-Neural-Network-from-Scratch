@@ -29,7 +29,7 @@ This project was built to:
 The implemented model follows the standard **L-layer neural network** architecture:
 
 $$
-[ \text{LINEAR} \rightarrow \text{RELU} ] \times (L - 1) \rightarrow \text{LINEAR} \rightarrow \text{SIGMOID}
+[ \text{LINEAR} \rightarrow \text{RELU} ] \times (L - 1) \rightarrow [ \text{LINEAR} \rightarrow \text{SIGMOID} ]
 $$
 
 Where:
@@ -89,9 +89,7 @@ This enables efficient and accurate backpropagation.
 
 **Binary cross-entropy loss**:
 
-$$
-J = -\frac{1}{m} \sum_{i=1}^{m} \left[ y^{(i)} \log(a^{[L](i)}) + (1 - y^{(i)}) \log(1 - a^{[L](i)}) \right]
-$$
+$$ J = -\frac{1}{m} \sum_{i=1}^{m} \left[ y^{(i)} \log(a^{[L]}) + (1 - y^{(i)}) \log(1 - a^{[L]}) \right] $$
 
 Features:
 
@@ -104,20 +102,18 @@ Features:
 Backpropagation is implemented **layer by layer**, using cached values from the forward pass:
 
 1. Compute initial gradient:
+   
+   $$dA^{[L]} = -\left( \frac{Y}{A^{[L]}} - \frac{1 - Y}{1 - A^{[L]}} \right)$$
 
-   $$
-   dA^{[L]} = -\left( \frac{Y}{A^{[L]}} - \frac{1 - Y}{1 - A^{[L]}} \right)
-   $$
-
-2. Backpropagate through:
+3. Backpropagate through:
 
    - **Sigmoid** (output layer)
    - **ReLU** (hidden layers)
 
-3. Compute gradients for all parameters:
-   - $ dW^{[l]} $
-   - $ db^{[l]} $
-   - $ dA^{[l-1]} $
+4. Compute gradients for all parameters:
+   - $dW^{[l]}$
+   - $db^{[l]}$
+   - $dA^{[l-1]}$
 
 All gradients are stored in a dictionary:
 
@@ -127,6 +123,8 @@ Applies **gradient descent** update rule for all layers:
 
 $$
 W^{[l]} := W^{[l]} - \alpha \cdot dW^{[l]} \\
+$$
+$$
 b^{[l]} := b^{[l]} - \alpha \cdot db^{[l]}
 $$
 
@@ -155,9 +153,9 @@ Every major function includes a **deterministic test case** with:
 - `update_parameters_test_case`
 
 Ensures:
-✅ Correct mathematical implementation  
-✅ Safe tensor shapes  
-✅ Reliable debugging and grading
+   - ✅ Correct mathematical implementation  
+   - ✅ Safe tensor shapes  
+   - ✅ Reliable debugging and grading
 
 ---
 
